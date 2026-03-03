@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JQuery")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d146fc8ca8b443c0f9c44dcbecaec76339ccd271")]
 [assembly: System.Reflection.AssemblyProductAttribute("JQuery")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JQuery")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
