@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-3">Size</div>
+    <div class="col-md-9"><input type="text" id="size" /></div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-3"></div>
+    <div class="col-md-9">
+        <button a href="javascript:void(0)" id="btnCreate" class="btn btn-success">Create Textboxes</button>
+    </div>
+</div>
+
+
+<div class="row mb-3">
+    <div class="col-md-12" id="textboxContainer"></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script type="text/javascript">
+
+    $("#btnCreate").click(function () {
+
+        var count = parseInt($("#size").val()) || 0;
+
+        $("#textboxContainer").empty();
+
+        for (var i = 1; i <= count; i++) {
+            $("#textboxContainer").append(
+                "<div class='mb-2'>" +
+                "<input type='text' class='form-control dynamicBox' placeholder='Textbox " + i + "' />" +
+                "</div>"
+            );
+        }
+        $("#textboxContainer").append(
+            '<div class="row mb-3 text-center">' +
+                '<div class="col-md-12">' +
+                    '<button a href="javascript:void(0)" id="btnGen" class="btn btn-success">Generate list</button>' +
+                '</div>' +
+            '</div>'
+
+        );
+
+    });
+
+
+    $(document).on("click", "#btnGen", function () {
+
+        $("#textboxContainer").append(
+            '<div class="row mb-3">' +
+                '<div class="col-md-3">List:</div>' +
+                '<div class="col-md-9" id="result"></div>' +
+            '</div>'
+        )
+
+        let arr = [];
+
+        $(".dynamicBox").each(function () {
+            let value = parseInt($(this).val());
+            arr.push(value);
+        });
+
+        $("#result").empty();
+
+        $.ajax({
+            url: "/Home/Save",
+            type: "POST",
+            traditional: true,
+            dataType: "json",
+            data: { arr1: arr },
+            success: function (response) {
+
+                for (let i = 0; i < arr.length; i++) {
+                    $("#result").append("<p>" + response[i] + "</p>");
+                }
+            },
+            error: function (error) {
+                console.error("Error:", error);
+            }
+        });
+
+    });
+
+</script>
