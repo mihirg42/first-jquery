@@ -2,20 +2,22 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
+@* <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+</div> *@
 
 <div class="row mb-3">
     <div class="col-md-3">Size</div>
-    <div class="col-md-9"><input type="text" id="size" /></div>
+    <div class="col-md-3"><input type="number" id="size" /></div>
+    <div class="col-md-3">No of Dates</div>
+    <div class="col-md-3"><input type="number" id="sizeCal" /></div>
 </div>
 
 <div class="row mb-3">
     <div class="col-md-3"></div>
     <div class="col-md-9">
-        <button a href="javascript:void(0)" id="btnCreate" class="btn btn-success">Create Textboxes</button>
+        <button type="button" id="btnCreate" class="btn btn-success">Create Textboxes</button>
     </div>
 </div>
 
@@ -28,45 +30,63 @@
 
 <script type="text/javascript">
 
+    var count = 0;
+    var countCal = 0;
+    var f = false;
+
     $("#btnCreate").click(function () {
 
-        var count = parseInt($("#size").val()) || 0;
+        count = parseInt($("#size").val()) || 0;
+        countCal = parseInt($("#sizeCal").val()) || 0;
+
 
         $("#textboxContainer").empty();
 
-        for (var i = 1; i <= count; i++) {
+        for(var i = 1; i <= count; i++) {
             $("#textboxContainer").append(
-                "<div class='mb-2'>" +
-                "<input type='text' class='form-control dynamicBox' placeholder='Textbox " + i + "' />" +
-                "</div>"
+                '<div class="row mb-3">' +
+                    '<input type="text" class="form-control dynamicBox" placeholder="Textbox ' + i + '" />' +
+                '</div>'
             );
         }
+
+        for(var i = 1; i <= countCal; i++) {
+            $("#textboxContainer").append(
+                '<div class="row mb-3">' +
+                    '<input type="date" class="dateBox" placeholder="Date ' + i + '" />' +
+                '</div>'
+            );
+        }
+
         $("#textboxContainer").append(
             '<div class="row mb-3 text-center">' +
-                '<div class="col-md-12">' +
-                    '<button a href="javascript:void(0)" id="btnGen" class="btn btn-success">Generate list</button>' +
-                '</div>' +
+                '<button type="button" id="btnSave" class="btn btn-success">Save List</button>' +
             '</div>'
 
         );
-
-    });
-
-
-    $(document).on("click", "#btnGen", function () {
-
         $("#textboxContainer").append(
-            '<div class="row mb-3">' +
-                '<div class="col-md-3">List:</div>' +
-                '<div class="col-md-9" id="result"></div>' +
+            '<div class="row mb-3 text-center">' +
+                '<div class="col-md-3">' +
+                    '<button type="button" id="btnView" class="btn btn-success">View Result</button>' +
+                '</div>' +
             '</div>'
         )
+    });
 
-        let arr = [];
+    $(document).on("click", "#btnSave", function () {
+
+        f = true;
+
+        let text = [];
+        let date = [];
 
         $(".dynamicBox").each(function () {
-            let value = parseInt($(this).val());
-            arr.push(value);
+            let value = $(this).val();
+            text.push(value);
+        });
+
+        $(".dateBox").each(function () {
+            date.push($(this).val());
         });
 
         $("#result").empty();
@@ -75,19 +95,49 @@
             url: "/Home/Save",
             type: "POST",
             traditional: true,
-            dataType: "json",
-            data: { arr1: arr },
-            success: function (response) {
-
-                for (let i = 0; i < arr.length; i++) {
-                    $("#result").append("<p>" + response[i] + "</p>");
-                }
-            },
+            data: { num1: text, cal1: date },
             error: function (error) {
                 console.error("Error:", error);
             }
         });
-
     });
+
+     $(document).on("click", "#btnView", function () {
+
+        $("#textboxContainer").append(
+            '<div class="row mb-3">' +
+                '<div class="col-md-12" id="result"></div>' +
+            '</div>'
+        )
+
+         $.ajax({
+             url: "/Home/GetNum",
+             type: "GET",
+             dataType: "json",
+             success: function (response) {
+                 response.forEach(function (item) {
+                     $("#result").append("<div>" + item + "</div>");
+                 });
+             },
+             error: function (error) {
+                 console.error("Error:", error);
+             }
+         });
+
+         $.ajax({
+             url: "/Home/GetCal",
+             type: "GET",
+             dataType: "json",
+             success: function (response) {
+                 response.forEach(function (item) {
+                     $("#result").append("<div>" + item + "</div>");
+                 });
+             },
+             error: function (error) {
+                 console.error("Error:", error);
+             }
+         });
+
+     });
 
 </script>

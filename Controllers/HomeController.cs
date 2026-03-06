@@ -8,7 +8,9 @@ namespace JQuery.Controllers
     {
         private readonly ILogger<HomeController> _logger;
 
-        private readonly List<int> ?list = new List<int>();
+        private static readonly List<List<string>> num = new List<List<string>>();
+
+        private static readonly List<List<DateTime>> cal = new List<List<DateTime>>();
 
         public HomeController(ILogger<HomeController> logger)
         {
@@ -16,13 +18,23 @@ namespace JQuery.Controllers
         }
 
         [HttpPost]
-        public List<int> Save(List<int> arr1)
+        public IActionResult Save(List<string> num1, List<DateTime> cal1)
         {
-            for(int i = 0; i < arr1.Count; i++)
-            {
-                list.Add(arr1[i]);
-            }
-            return list;
+            num.Add(num1);
+            cal.Add(cal1);
+            return Json("Saved");
+        }
+
+        [HttpGet]
+        public List<List<string>> GetNum()
+        {
+            return num;
+        }
+
+        [HttpGet]
+        public List<List<DateTime>> GetCal()
+        {
+            return cal;
         }
 
         public IActionResult Index()
